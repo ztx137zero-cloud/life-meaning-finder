@@ -1,0 +1,744 @@
+{
+ "shared": {
+  "inviteColdNote": "无前文邀请：不引用前文、不问理由；邀请卡不带计时、不遮住危机入口。门控按本文 0.2（产品负责人 12-08 修正）：开场不邀请；聊满 3 轮（1 轮 = 用户一条 + 回应一条）后，用户静默 ≥ 3 秒，弹出半屏大邀请卡；危机当天、本会话危机信号、疲惫标记（含抵触）、设置关闭邀请时不邀请；每会话最多一次。",
+  "invite_bridge": [
+   {
+    "text": "聊了这一会儿，"
+   },
+   {
+    "text": "听你说了这些，"
+   },
+   {
+    "text": "我们在这里聊了一会儿，"
+   },
+   {
+    "text": "这段时间我们一起待着，"
+   }
+  ],
+  "inviteBridgeNote": "可选；放在 invite_cold 前面。不复述用户具体内容，不分析，不追问理由。",
+  "inviteTrigger": {
+   "openingInvite": false,
+   "minRounds": 3,
+   "roundDefinition": "1 轮 = 用户一条 + 回应一条（用户发一条消息或点一个对话选项，软件 / AI 回应一条）；开场白不算一轮",
+   "silenceSec": 3,
+   "silenceResetOnTyping": true,
+   "silenceResetNote": "用户开始输入（输入框出现内容）时静默计时清零；发送消息或点选后也清零，等回应显示完、再次静默时重新计",
+   "presentation": "半屏大邀请卡，从底部弹出；不能遮住顶栏危机入口〔需要帮助？〕",
+   "buttons": {
+    "primary": "想试一个小动作",
+    "secondary": [
+     "听一句小提醒",
+     "先跳过"
+    ]
+   },
+   "safetyConditions": [
+    "危机当天（crisisNoInviteDate）不邀请",
+    "本会话出现危机信号（crisisFlag）不邀请",
+    "本会话疲惫标记（含抵触，fatigueOrResistance）不邀请",
+    "设置关闭邀请（invitePref=off）不邀请",
+    "每个会话最多一次邀请"
+   ],
+   "removedPreconditions": [
+    "首次会话不邀请",
+    "至少一次『小举动 + 接受肯定』"
+   ]
+  },
+  "inviteCardButtons": {
+   "primary": "想试一个小动作",
+   "secondary": [
+    "听一句小提醒",
+    "先跳过"
+   ]
+  },
+  "enterRunning": "好，我们一起给这个动作留一点时间。我在这儿陪你，慢慢来。",
+  "timerLabel": "已过 {n} 秒 / 大约 {建议时长} 秒",
+  "countCompanionLabel": "你记下了 {n} {单位} · 大约 {N} {单位}，按你的节奏",
+  "safetyExit": {
+   "status": "已定：保留（产品负责人 12-08 裁定）",
+   "label": "身体不舒服",
+   "purpose": "只用于身体不适或危机；不是普通退出，不写成「不想做了就点这里」",
+   "placement": "动作卡角落小字（文字链接样式），不做成按钮，不用红色、不加警示图标；点击热区仍 ≥ 44 × 44px",
+   "reply": "好，我们先停在这里。身体或心里不舒服的时候，停下来是对的，不用解释。",
+   "crisisLines": [
+    "心理援助热线 12356",
+    "紧急 110 / 120"
+   ],
+   "onTap": [
+    "立即停止正向计时 / 计次，动作卡停止进行",
+    "不评判，不说「提前」「没做完」",
+    "显示 reply 与 crisisLines；可沿用顶栏〔需要帮助？〕进入 P6 帮助页",
+    "点击出口本身不写入 crisisNoInviteDate；若用户随后表达危机信号，按 11 第 7 章危机路径处理并写入",
+    "本会话不再出动作"
+   ]
+  },
+  "removedRunningButtons": [
+   "提前结束",
+   "不做了"
+  ]
+ },
+ "actions": {
+  "MA-01": {
+   "invite_cold": [
+    "想和你一起做一个很小的动作：轻轻握拳，再慢慢松开。大约 5 次，轻轻的就好。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 次）",
+     "text": "我们开始吧。我在这儿陪你，一握一松，慢慢来。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 2,
+     "when": "用户点到第 2 次",
+     "text": "已经握了两次，又松开了。还在这儿陪你，按你的节奏。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 4,
+     "when": "用户点到第 4 次",
+     "text": "再一握一松，再一点点就好。慢慢来。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 5,
+   "id": "MA-01",
+   "slug": "ma_01_fist",
+   "title": "握拳松开"
+  },
+  "MA-02": {
+   "invite_cold": [
+    "想和你一起做一个很小的动作：慢慢起身，在屋里走三五步。大约 20 秒；不想起来的话，坐着把双脚轮流抬起放下也可以。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。慢慢站起来就好，我就在这里。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 10,
+     "when": "已过 10 秒",
+     "text": "已过 10 秒了。走得慢一点也很好，按你的节奏。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 16,
+     "when": "已过 16 秒",
+     "text": "再走几步，这段时间就过去了。还在这儿陪你。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 20,
+   "id": "MA-02",
+   "slug": "ma_02_walk",
+   "title": "起身走几步"
+  },
+  "MA-03": {
+   "invite_cold": [
+    "想和你一起轻轻转一转手腕或脚踝，画几个小圈。大约 20 秒，幅度小也可以。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。轻轻画小圈，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 10,
+     "when": "已过 10 秒",
+     "text": "已过 10 秒了。可以换一边转一转，慢慢来。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 16,
+     "when": "已过 16 秒",
+     "text": "再轻轻转几下，这段时间就过去了。按你的节奏。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 20,
+   "id": "MA-03",
+   "slug": "ma_03_wrist_ankle",
+   "title": "转手腕 / 脚踝"
+  },
+  "MA-04": {
+   "invite_cold": [
+    "想和你一起让肩膀轻轻上下动一动：吸气时轻轻耸起，呼气时放下。大约 5 次，不用抬得很高。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 次）",
+     "text": "我们开始吧。肩膀轻轻耸起、放下，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 2,
+     "when": "用户点到第 2 次",
+     "text": "已经轻轻一起一落两次了。慢慢来，呼吸保持自然。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 4,
+     "when": "用户点到第 4 次",
+     "text": "再轻轻一起一落，再一点点就好。还在这儿陪你。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 5,
+   "id": "MA-04",
+   "slug": "ma_04_shoulder_up_down",
+   "title": "肩膀上下"
+  },
+  "MA-05": {
+   "invite_cold": [
+    "想和你一起做一个慢一点的小动作：吸气时双手慢慢抬起，呼气时慢慢放下。大约 3 次，呼吸保持自然，不用憋气。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 次）",
+     "text": "我们开始吧。跟着呼吸抬手、放下，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 1,
+     "when": "用户点到第 1 次",
+     "text": "已经跟着呼吸做了一次。慢慢来，呼吸保持自然。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 2,
+     "when": "用户点到第 2 次",
+     "text": "再来一次，再一点点就好。按你的节奏。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 3,
+   "id": "MA-05",
+   "slug": "ma_05_raise_hands_breath",
+   "title": "抬手深呼吸"
+  },
+  "MA-06": {
+   "invite_cold": [
+    "想和你一起把目光放到窗外，或者远处的一个点，安静看一会儿。大约 15 秒；没有窗户，看屋里远一点的地方也可以。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。目光轻轻放远一点，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 7,
+     "when": "已过 7 秒",
+     "text": "已过 7 秒了。就这样静静看着，不用找什么。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 12,
+     "when": "已过 12 秒",
+     "text": "再看一会儿，这段时间就过去了。还在这儿陪你。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 15,
+   "id": "MA-06",
+   "slug": "ma_06_look_outside",
+   "title": "看窗外几秒"
+  },
+  "MA-07": {
+   "invite_cold": [
+    "想和你一起喝一小口水：身边有水就拿起杯子喝一小口；没有水，摸一下杯子也可以。大约 10 秒。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。慢慢拿起杯子，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 5,
+     "when": "已过 5 秒",
+     "text": "已过 5 秒了。一小口就好，慢慢来。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 8,
+     "when": "已过 8 秒",
+     "text": "再待一会儿，这段时间就过去了。按你的节奏。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 10,
+   "id": "MA-07",
+   "slug": "ma_07_sip_water",
+   "title": "喝一小口水"
+  },
+  "MA-08": {
+   "invite_cold": [
+    "想和你一起做一个脚上的小动作：坐着，脚趾轻轻抓一下地面，再松开。大约 5 次，轻轻的就好。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 次）",
+     "text": "我们开始吧。脚趾轻轻抓一下，再松开，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 2,
+     "when": "用户点到第 2 次",
+     "text": "已经抓了两次，又松开了。慢慢来，按你的节奏。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 4,
+     "when": "用户点到第 4 次",
+     "text": "再轻轻抓一下、松开，再一点点就好。还在这儿陪你。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 5,
+   "id": "MA-08",
+   "slug": "ma_08_toe_grip",
+   "title": "脚趾抓地松开"
+  },
+  "MA-09": {
+   "invite_cold": [
+    "想和你一起轻轻伸一伸：坐着，双手向上或向前慢慢伸，像伸个小懒腰。大约 15 秒，不用伸得很开。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。像伸懒腰一样，慢慢伸，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 7,
+     "when": "已过 7 秒",
+     "text": "已过 7 秒了。伸到舒服的地方就好，慢慢来。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 12,
+     "when": "已过 12 秒",
+     "text": "再慢慢伸一下、放下，这段时间就过去了。按你的节奏。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 15,
+   "id": "MA-09",
+   "slug": "ma_09_gentle_stretch",
+   "title": "轻轻伸展"
+  },
+  "MA-10": {
+   "invite_cold": [
+    "想和你一起安静坐一会儿，在心里数自己的呼吸，吸气、呼气算一次。大约数到 5；数乱了也可以重新开始。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 次呼吸）",
+     "text": "我们开始吧。呼吸保持自然，我在这儿陪你数。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 2,
+     "when": "用户点到第 2 次呼吸",
+     "text": "已经数了两次呼吸。慢慢来，数乱了也没关系。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 4,
+     "when": "用户点到第 4 次呼吸",
+     "text": "再数一次呼吸，再一点点就好。还在这儿陪你。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 5,
+   "id": "MA-10",
+   "slug": "ma_10_count_breaths",
+   "title": "数呼吸",
+   "countUnit": "次呼吸"
+  },
+  "MA-11": {
+   "invite_cold": [
+    "想和你一起轻轻转一转头：慢慢向左一点，回到中间，再向右一点。大约 15 秒，幅度很小就好。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。头慢慢向一边转一点，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 7,
+     "when": "已过 7 秒",
+     "text": "已过 7 秒了。可以换一边轻轻转，慢慢来。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 12,
+     "when": "已过 12 秒",
+     "text": "再轻轻转一下，回到中间，这段时间就过去了。按你的节奏。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 15,
+   "id": "MA-11",
+   "slug": "ma_11_head_turn",
+   "title": "轻轻左右转头"
+  },
+  "MA-12": {
+   "invite_cold": [
+    "想和你一起让头慢慢向一边倾一点，像耳朵想靠近肩膀，肩膀不要抬起来。大约 3 次；只做一边也可以。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 次）",
+     "text": "我们开始吧。头轻轻向一边倾一点，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 1,
+     "when": "用户点到第 1 次",
+     "text": "已经轻轻倾了一次。慢慢来，不用倾得多。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 2,
+     "when": "用户点到第 2 次",
+     "text": "再轻轻倾一次，再一点点就好。还在这儿陪你。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 3,
+   "id": "MA-12",
+   "slug": "ma_12_neck_side_tilt",
+   "title": "头轻轻向一侧倾一点"
+  },
+  "MA-13": {
+   "invite_cold": [
+    "想和你一起坐着轻轻晃一晃肩膀：慢慢向左一点，回到中间，再向右一点。大约 15 秒，幅度小就好。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。像被轻轻推动一样，慢慢晃，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 7,
+     "when": "已过 7 秒",
+     "text": "已过 7 秒了。左右轻轻晃，按你的节奏。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 12,
+     "when": "已过 12 秒",
+     "text": "再轻轻晃一下，这段时间就过去了。还在这儿陪你。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 15,
+   "id": "MA-13",
+   "slug": "ma_13_shoulder_sway",
+   "title": "坐着左右轻轻晃肩"
+  },
+  "MA-14": {
+   "invite_cold": [
+    "想和你一起留意一下肩膀：它现在是耸着的，还是垂着的？如果耸着，就让它慢慢往下落一点。大约 15 秒。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。先留意一下肩膀，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 7,
+     "when": "已过 7 秒",
+     "text": "已过 7 秒了。肩膀想落下就落下，不用刻意。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 12,
+     "when": "已过 12 秒",
+     "text": "再待一会儿，这段时间就过去了。慢慢来。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 15,
+   "id": "MA-14",
+   "slug": "ma_14_notice_shoulders",
+   "title": "留意肩膀，让它轻轻落下"
+  },
+  "MA-15": {
+   "invite_cold": [
+    "想和你一起把两只手掌轻轻贴在一起，慢慢来回搓几下。大约 10 秒，不用用力。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。手掌轻轻贴在一起，慢慢搓，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 5,
+     "when": "已过 5 秒",
+     "text": "已过 5 秒了。轻轻来回搓几下，按你的节奏。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 8,
+     "when": "已过 8 秒",
+     "text": "再搓几下，这段时间就过去了。还在这儿陪你。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 10,
+   "id": "MA-15",
+   "slug": "ma_15_palm_rub",
+   "title": "手掌互搓温暖"
+  },
+  "MA-16": {
+   "invite_cold": [
+    "想和你一起用拇指依次轻轻碰一碰食指、中指、无名指、小指的指尖。四根手指算一轮，轻轻碰就好。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 根手指）",
+     "text": "我们开始吧。从食指开始，轻轻碰一下，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 2,
+     "when": "用户点到第 2 根手指",
+     "text": "已经碰到两根手指了。慢慢来，按你的节奏。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 3,
+     "when": "用户点到第 3 根手指",
+     "text": "再轻轻碰一根手指，再一点点就好。还在这儿陪你。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 4,
+   "id": "MA-16",
+   "slug": "ma_16_finger_thumb",
+   "title": "手指依次轻点拇指",
+   "countUnit": "根手指"
+  },
+  "MA-17": {
+   "invite_cold": [
+    "想和你一起坐着轻轻抬一抬脚跟：脚尖留在地上，脚跟慢慢抬起一点点，再慢慢放下。大约 5 次，抬得低一点也可以。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 次）",
+     "text": "我们开始吧。脚跟慢慢抬起一点点，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 2,
+     "when": "用户点到第 2 次",
+     "text": "已经轻轻抬了两次。慢慢来，按你的节奏。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 4,
+     "when": "用户点到第 4 次",
+     "text": "再轻轻抬一次，再一点点就好。还在这儿陪你。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 5,
+   "id": "MA-17",
+   "slug": "ma_17_heel_lift",
+   "title": "坐着轻轻抬一抬脚跟"
+  },
+  "MA-18": {
+   "invite_cold": [
+    "想和你一起轻轻眨几下眼，像眼皮自己慢慢合上、再打开。大约 5 次，不用用力挤眼。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 次）",
+     "text": "我们开始吧。眼皮慢慢合上、再打开，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 2,
+     "when": "用户点到第 2 次",
+     "text": "已经轻轻眨了两次。慢慢来，按你的节奏。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 4,
+     "when": "用户点到第 4 次",
+     "text": "再轻轻眨一下，再一点点就好。还在这儿陪你。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 5,
+   "id": "MA-18",
+   "slug": "ma_18_soft_blink",
+   "title": "轻轻眨眼，放松眼周"
+  },
+  "MA-19": {
+   "invite_cold": [
+    "想和你一起摸一摸手边的东西：衣角、袖口，或者放在腿上的手。大约 15 秒，感觉到一点就可以。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。手指轻轻摸一摸，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 7,
+     "when": "已过 7 秒",
+     "text": "已过 7 秒了。留意一下是软的、凉的，还是暖的，慢慢来。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 12,
+     "when": "已过 12 秒",
+     "text": "再摸一会儿，这段时间就过去了。按你的节奏。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 15,
+   "id": "MA-19",
+   "slug": "ma_19_touch_fabric",
+   "title": "摸一摸衣角或腿上的手"
+  },
+  "MA-20": {
+   "invite_cold": [
+    "想和你一起留意一下下颌：上下牙齿是咬着的，还是分开的？如果咬着，就让下巴慢慢往下松一点。大约 3 次。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atCount": 0,
+     "when": "刚进入进行中（第 0 次）",
+     "text": "我们开始吧。先留意一下牙齿，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atCount": 1,
+     "when": "用户点到第 1 次",
+     "text": "已经留意了一次。下巴想松就松一点，不用刻意。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atCount": 2,
+     "when": "用户点到第 2 次",
+     "text": "再轻轻留意一次，再一点点就好。还在这儿陪你。"
+    }
+   ],
+   "mode": "count",
+   "suggest": 3,
+   "id": "MA-20",
+   "slug": "ma_20_jaw_relax",
+   "title": "留意下颌，轻轻松开"
+  },
+  "MA-21": {
+   "invite_cold": [
+    "想和你一起待在原地，留意身边的一个声音，安静听几秒。大约 15 秒，不用闭眼，呼吸保持自然。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。找一个身边的声音，安静听着，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 7,
+     "when": "已过 7 秒",
+     "text": "已过 7 秒了。就这样听着，不用分辨是什么。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 12,
+     "when": "已过 12 秒",
+     "text": "再听一会儿，这段时间就过去了。慢慢来。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 15,
+   "id": "MA-21",
+   "slug": "ma_21_listen_sound",
+   "title": "听一听身边的一个声音"
+  },
+  "MA-22": {
+   "invite_cold": [
+    "想和你一起把注意力轻轻放到两只脚掌，留意它们此刻的感觉。大约 15 秒，没有特别的感觉也可以。"
+   ],
+   "progress_companion": [
+    {
+     "trigger": "start",
+     "atElapsedSec": 0,
+     "when": "刚进入进行中（已过 0 秒）",
+     "text": "我们开始吧。注意力轻轻放到脚掌，我在这儿陪你。"
+    },
+    {
+     "trigger": "mid",
+     "atElapsedSec": 7,
+     "when": "已过 7 秒",
+     "text": "已过 7 秒了。有感觉、没感觉都可以，慢慢来。"
+    },
+    {
+     "trigger": "near_suggest",
+     "atElapsedSec": 12,
+     "when": "已过 12 秒",
+     "text": "再待一会儿，这段时间就过去了。还在这儿陪你。"
+    }
+   ],
+   "mode": "timer",
+   "suggest": 15,
+   "id": "MA-22",
+   "slug": "ma_22_feet_on_floor",
+   "title": "留意脚掌贴着地面的感觉"
+  }
+ },
+ "version": "23-2026-12-08-r3"
+}

@@ -1,0 +1,34 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+*.local
+
+# Editor directories and files
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+# AI 代理服务本地配置
+server/.env
+.env
+
+# uni-app build output
+unpackage
+
+# backup copies
+*.bak*
+*-backup-*/
+
+# OS files
+Thumbs.db

@@ -1,0 +1,21 @@
+[Unit]
+Description=人生意义寻找器 AI 代理服务 (lms-api)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lms
+Group=lms
+WorkingDirectory=/opt/lms/server
+EnvironmentFile=/etc/lms/lms-api.env
+ExecStart=/usr/bin/node index.mjs
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

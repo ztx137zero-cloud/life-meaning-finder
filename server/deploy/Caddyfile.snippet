@@ -1,0 +1,6 @@
+# 与现有 /lms/ 静态站点同域：把 API 反代到本机 8787（放在静态文件 handle 之前）
+handle /lms/api/* {
+    reverse_proxy 127.0.0.1:8787
+}
+
+# 其余 /lms/ → 现有 release-h5 静态目录（沿用已有配置，勿改动）

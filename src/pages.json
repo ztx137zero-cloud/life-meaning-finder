@@ -1,0 +1,54 @@
+{
+  "pages": [
+    {
+      "path": "pages/onboarding/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "人生意义寻找器"
+      }
+    },
+    {
+      "path": "pages/chat/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "陪伴对话"
+      }
+    },
+    {
+      "path": "pages/settings/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "设置与说明"
+      }
+    },
+    {
+      "path": "pages/crisis/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "需要帮助"
+      }
+    },
+    {
+      "path": "pages/footprints/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "我的小脚印"
+      }
+    },
+    {
+      "path": "pages/action/index",
+      "style": {
+        "navigationStyle": "custom",
+        "navigationBarTitleText": "一小步"
+      }
+    }
+  ],
+  "globalStyle": {
+    "rpxCalcMaxDeviceWidth": 390,
+    "rpxCalcBaseDeviceWidth": 390,
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "人生意义寻找器",
+    "navigationBarBackgroundColor": "#F7FAF8",
+    "backgroundColor": "#F7FAF8"
+  }
+}
